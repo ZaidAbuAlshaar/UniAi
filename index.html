@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<!-- 
+  تم ضبط اللغة والاتجاه افتراضيًا، وسيقوم app.js بتحديثها من LocalStorage عند التحميل
+-->
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>UniFlow — Dashboard</title>
+  <!-- 
+    الملف الوحيد للستايل
+  -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 
+    1. السايدبار (Sidebar)
+    تم تحويل العناصر إلى روابط هاش (href) لتفعيل الراوتر
+    وتم تحديث الأسماء حسب الطلب
+  -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">🧭</div>
+      <div class="brand-text"><span class="brand-name">UniFlow</span></div>
+    </div>
+    <nav class="menu">
+      <!-- الروابط المحدثة -->
+      <a class="menu-item" href="#dashboard"><span class="icon">🏠</span><span>Dashboard</span></a>
+      <a class="menu-item" href="#time"><span class="icon">⏱️</span><span>Time</span></a>
+      <a class="menu-item" href="#work"><span class="icon">📈</span><span>Work</span></a>
+      <a class="menu-item" href="#learning"><span class="icon">📝</span><span>Learning</span></a>
+      <a class="menu-item" href="#data"><span class="icon">📊</span><span>Data</span></a>
+      <a class="menu-item" href="#files"><span class="icon">📁</span><span>Files</span></a>
+      <a class="menu-item" href="#voice"><span class="icon">🎙️</span><span>Voice</span></a>
+      <a class="menu-item" href="#support"><span class="icon">🧰</span><span>Support</span></a>
+      <a class="menu-item" href="#settings"><span class="icon">⚙️</span><span>Settings</span></a>
+    </nav>
+    <div class="signout"><span class="icon">🚪</span><span>Sign Out</span></div>
+  </aside>
+
+  <!-- 
+    2. المحتوى الرئيسي (Main)
+    يحتوي الآن على حاوية #app فقط، حيث سيتم حقن الصفحات
+  -->
+  <main class="main">
+    <header class="topbar">
+      <div class="top-title">
+        <h1>Welcome To Your Dashboard</h1>
+        <!-- التاريخ سيتم ملؤه بواسطة initDashboard() -->
+        <p id="today"></p>
+      </div>
+      <div class="search"><input type="text" placeholder="Search" /></div>
+    </header>
+
+    <!-- 
+      حاوية التطبيق الرئيسية
+      سيقوم الراوتر بحقن محتوى الـ <template> هنا
+    -->
+    <div id="app"></div>
+
+  </main>
+
+  <!-- 
+    3. الشريط الجانبي الأيمن (Rail)
+    تم تغيير .avatar إلى <img data-avatar> كما طلب
+  -->
+  <aside class="rail">
+    <div class="profile">
+      <!-- 
+        تم التعديل: استخدام <img> مع data-avatar لتسهيل التحديث
+        والحفاظ على نفس الستايل (أنظر styles.css)
+      -->
+      <img data-avatar class="avatar" src="" alt="Profile" />
+      <div class="name">Zaid abu alshaar</div>
+      <div class="role">Student</div>
+    </div>
+
+    <!-- باقي محتوى الـ Rail كما هو -->
+    <section class="top-perf card">
+      <h4>Top Performing<br/>Student</h4>
+      <div class="rank">
+        <div class="rank-row"><span class="dot gold"></span><span class="r-name">Joshua Ashiru</span><span class="score">9.6/10</span></div>
+        <div class="rank-row"><span class="dot silver"></span><span class="r-name">Joshua Ashiru</span><span class="score">8.3/10</span></div>
+        <div class="rank-row"><span class="dot bronze"></span><span class="r-name">Joshua Ashiru</span><span class="score">7.9/10</span></div>
+      </div>
+    </section>
+
+    <section class="card reminders">
+      <h4>Remainders</h4>
+      <div class="rem"><div class="pill">4pm</div><div class="rem-body"><div class="t">Python test</div><div class="s">Wednesday</div></div></div>
+      <div class="rem"><div class="pill">10am</div><div class="rem-body"><div class="t">Boostrap test</div><div class="s">Thursday</div></div></div>
+      <div class="rem"><div class="pill">2pm</div><div class="rem-body"><div class="t">React</div><div class="s">Friday</div></div></div>
+      <a class="see-more">See More… →</a>
+    </section>
+  </aside>
+
+  <!-- 
+    4. قوالب الصفحات (Templates)
+    هنا يتم تخزين محتوى كل صفحة
+  -->
+
+  <!-- 
+    [Template 1: Dashboard]
+    يحتوي على المحتوى الأصلي لصفحة index.html
+  -->
+  <template id="tpl-dashboard">
+    <!-- Hero (كما كان) -->
+    <section class="hero">
+      <div class="hero-copy">
+        <h2>Good Morning</h2>
+        <p>You’ve learned <span class="accent">70% of your</span> goal this week!<br/>Keep it up and improve your results!</p>
+      </div>
+      <div class="hero-illustration" aria-hidden="true">
+        <svg viewBox="0 0 300 160" class="illus">
+          <rect width="300" height="160" rx="14" class="i-bg"/>
+          <rect x="24" y="28" width="80" height="50" rx="6" class="i-card"/>
+          <circle cx="210" cy="80" r="34" class="i-moon"/>
+          <rect x="115" y="40" width="65" height="12" rx="6" class="i-line"/>
+          <rect x="115" y="60" width="95" height="12" rx="6" class="i-line"/>
+          <rect x="115" y="80" width="55" height="12" rx="6" class="i-line"/>
+        </svg>
+      </div>
+    </section>
+
+    <div class="grid">
+      <!-- Latest Progress (كما كان) -->
+      <section class="card progress">
+        <div class="card-head">
+          <h3>Latest Progress</h3><a class="more">More…</a>
+        </div>
+        <div class="progress-list">
+          <div class="progress-row"><span>Topic 5</span><span class="muted">HTML</span><div class="bar"><span style="width:18%"></span></div><span class="pct">18%</span></div>
+          <div class="progress-row"><span>Topic 3</span><span class="muted">CSS</span><div class="bar"><span style="width:10%"></span></div><span class="pct">10%</span></div>
+          <div class="progress-row"><span>Topic 9</span><span class="muted">Javascript</span><div class="bar"><span style="width:35%"></span></div><span class="pct">35%</span></div>
+          <div class="progress-row"><span>Topic 4</span><span class="muted">Python</span><div class="bar"><span style="width:10%"></span></div><span class="pct">10%</span></div>
+          <div class="progress-row"><span>Topic 6</span><span class="muted">Bootstrap</span><div class="bar"><span style="width:45%"></span></div><span class="pct">45%</span></div>
+          <div class="progress-row"><span>Topic 8</span><span class="muted">React</span><div class="bar"><span style="width:45%"></span></div><span class="pct">45%</span></div>
+        </div>
+      </section>
+
+      <!-- To-Do Table (كما كان) -->
+      <section class="card todo-table">
+        <div class="card-head">
+          <h3>To - Do list</h3>
+          <a class="more">More…</a>
+        </div>
+        
+        <!-- الأكواد من app.js سترتبط بهذه العناصر عند استدعاء initDashboard -->
+        <div class="todo-toolbar">
+          <label class="checkbox">
+            <input id="selectAll" type="checkbox" />
+            <span></span>
+          </label>
+          <div class="tt-date" id="todoDate">12/10/2023</div>
+          <div class="tt-count"><span id="itemsCount">0</span> items</div>
+          <div class="tt-actions">
+            <button id="deleteBtn" class="btn btn-danger" type="button">Delete</button>
+            <div class="sort">
+              <span>Time :</span>
+              <select id="sortSelect">
+                <option value="asc">Ascending</option>
+                <option value="desc">Descending</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="table">
+          <div class="thead">
+            <div class="th th-check"></div>
+            <div class="th">Task/Issues</div>
+            <div class="th">User</div>
+            <div class="th">Billing Type</div>
+            <div class="th">Status</div>
+            <div class="th">Time Period</div>
+            <div class="th">Logged Time</div>
+            <div class="th th-actions"></div>
+          </div>
+
+          <div class="trow" data-time="09:23-12:23">
+            <div class="td td-check"><label class="checkbox"><input type="checkbox" class="row-check" /><span></span></label></div>
+            <div class="td"><a class="task-id">DC-T535</a><div class="task-title">Artistic Alchemy</div></div>
+            <div class="td">Alexe JorDan</div>
+            <div class="td">Billable</div>
+            <div class="td"><span class="badge success">Approved</span></div>
+            <div class="td">09:23-12:23</div>
+            <div class="td strong">12:34:23</div>
+            <div class="td td-actions"><button class="dots">⋯</button></div>
+          </div>
+          <div class="trow" data-time="12:32-06:55">
+            <div class="td td-check"><label class="checkbox"><input type="checkbox" class="row-check" checked /><span></span></label></div>
+            <div class="td"><a class="task-id">DC-T345</a><div class="task-title">Visual Vortex</div></div>
+            <div class="td">Kate Tanner</div>
+            <div class="td">Non Billable</div>
+            <div class="td"><span class="badge warn">Pending</span></div>
+            <div class="td">12:32-06:55</div>
+            <div class="td strong">06:26:34</div>
+            <div class="td td-actions"><button class="dots">⋯</button></div>
+          </div>
+          <div class="trow" data-time="09:21-12:33">
+            <div class="td td-check"><label class="checkbox"><input type="checkbox" class="row-check" /><span></span></label></div>
+            <div class="td"><a class="task-id">DC-T856</a><div class="task-title">Urban Graphics</div></div>
+            <div class="td">Michael Knight</div>
+            <div class="td">Non Billable</div>
+            <div class="td"><span class="badge warn">Pending</span></div>
+            <div class="td">09:21-12:33</div>
+            <div class="td strong">03:13:21</div>
+            <div class="td td-actions"><button class="dots">⋯</button></div>
+          </div>
+          <div class="trow" data-time="12:13-01:21">
+            <div class="td td-check"><label class="checkbox"><input type="checkbox" class="row-check" checked /><span></span></label></div>
+            <div class="td"><a class="task-id">DC-T125</a><div class="task-title">Modern Designs</div></div>
+            <div class="td">Hannibal Smith</div>
+            <div class="td">Billable</div>
+            <div class="td"><span class="badge success">Approved</span></div>
+            <div class="td">12:13-01:21</div>
+            <div class="td strong">01:55:12</div>
+            <div class="td td-actions"><button class="dots">⋯</button></div>
+          </div>
+        </div>
+
+        <div class="table-footer">
+          <div class="total-label">Total</div>
+          <div class="total-time" id="totalLogged">27:32:12</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Courses (كما كان) -->
+    <section class="card courses">
+      <div class="card-head">
+        <h3>Your Courses</h3><a class="more">More…</a>
+      </div>
+      <div class="course-grid">
+        <div class="course c1"><div class="badge">B3</div><div><div class="course-title">HTML</div><div class="course-sub">Anchor tags</div></div></div>
+        <div class="course c2"><div class="badge">A1</div><div><div class="course-title">CSS</div><div class="course-sub">Selectors</div></div></div>
+        <div class="course c3"><div class="badge">B6</div><div><div class="course-title">CSS</div><div class="course-sub">Selectors</div></div></div>
+      </div>
+    </section>
+  </template>
+
+  <!-- 
+    [Template 2: Time]
+    مؤقت + تركيز
+  -->
+  <template id="tpl-time">
+    <div class="grid">
+      <section class="card">
+        <div class="card-head"><h3>Pomodoro Timer</h3></div>
+        <div class="timer-container">
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="timer-controls">
+            <button class="btn" id="timerStartPause">Start</button>
+            <button class="btn btn-danger" id="timerReset">Reset</button>
+          </div>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-head"><h3>Adaptive Focus</h3></div>
+        <p class="muted">Your timer status is saved automatically.</p>
+        <p>Current session focus: <strong id="focusMode">Work</strong></p>
+      </section>
+    </div>
+  </template>
+
+  <!-- 
+    [Template 3: Work]
+    مشاريع + قائمة مهام
+  -->
+  <template id="tpl-work">
+    <div class="grid">
+      <section class="card">
+        <div class="card-head"><h3>Projects</h3></div>
+        <div class="form-group">
+          <input type="text" id="newProjectName" placeholder="New project name" />
+          <button class="btn" id="addProjectBtn">Add Project</button>
+        </div>
+        <ul class="simple-list" id="projectList">
+          <!-- سيتم ملؤها بواسطة JS -->
+        </ul>
+      </section>
+      
+      <section class="card">
+        <div class="card-head"><h3>To-Do List</h3></div>
+        <div class="form-group">
+          <input type="text" id="newTodoTitle" placeholder="New task title" />
+          <input type="date" id="newTodoDate" />
+          <button class="btn" id="addTodoBtn">Add Task</button>
+        </div>
+        <ul class="simple-list" id="todoList">
+          <!-- سيتم ملؤها بواسطة JS -->
+        </ul>
+      </section>
+    </div>
+  </template>
+
+  <!-- 
+    [Template 4: Learning]
+    مخطط + دراسة + مدرس + تقييم
+  -->
+  <template id="tpl-learning">
+    <!-- استخدام نظام Tabs بسيط -->
+    <div class="tabs">
+      <nav class="tab-nav">
+        <button class="tab-link active" data-tab="planner">Planner</button>
+        <button class="tab-link" data-tab="study">Study</button>
+        <button class="tab-link" data-tab="tutor">AI Tutor</button>
+        <button class="tab-link" data-tab="assessment">Assessment</button>
+      </nav>
+
+      <div class="tab-content active" id="tab-planner">
+        <section class="card">
+          <div class="card-head"><h3>Study Planner</h3></div>
+          <p class="muted">Weekly schedule (Placeholder)</p>
+          <div class="planner-grid">
+            <!-- مثال -->
+            <div class="planner-day"><strong>Mon</strong><p>HTML Basics</p></div>
+            <div class="planner-day"><strong>Tue</strong><p>CSS Grid</p></div>
+            <div class="planner-day"><strong>Wed</strong><p>JS Intro</p></div>
+            <div class="planner-day"><strong>Thu</strong><p>JS Functions</p></div>
+            <div class="planner-day"><strong>Fri</strong><p>Review</p></div>
+            <div class="planner-day"><strong>Sat</strong><p>Project</p></div>
+            <div class="planner-day"><strong>Sun</strong><p>Rest</p></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="tab-content" id="tab-study">
+        <section class="card">
+          <div class="card-head"><h3>Study Notes</h3></div>
+          <textarea id="studyNotes" placeholder="Write your notes here..."></textarea>
+          <button class="btn" id="saveNotesBtn">Save Notes</button>
+        </section>
+      </div>
+      
+      <div class="tab-content" id="tab-tutor">
+        <section class="card">
+          <div class="card-head"><h3>AI Tutor</h3></div>
+          <div class="chat-window" id="aiChatWindow">
+            <!-- الرسائل تضاف هنا -->
+          </div>
+          <div class="chat-input-area">
+            <input type="text" id="aiChatInput" placeholder="Ask the AI tutor..." />
+            <button class="btn" id="aiChatSendBtn">Send</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="tab-content" id="tab-assessment">
+        <section class="card">
+          <div class="card-head"><h3>Quick Assessment</h3></div>
+          <div id="quizContainer">
+            <div class="quiz-q">
+              <p>1. What does CSS stand for?</p>
+              <label><input type="radio" name="q1" value="a" /> Cascading Style Sheets</label>
+              <label><input type="radio" name="q1" value="b" /> Creative Style Sheets</label>
+            </div>
+            <div class="quiz-q">
+              <p>2. What is the correct HTML element for the largest heading?</p>
+              <label><input type="radio" name="q2" value="a" /> &lt;h6&gt;</label>
+              <label><input type="radio" name="q2" value="b" /> &lt;h1&gt;</label>
+            </div>
+          </div>
+          <button class="btn" id="submitQuizBtn">Submit</button>
+          <h3 id="quizScore"></h3>
+        </section>
+      </div>
+    </div>
+  </template>
+
+  <!-- 
+    [Template 5: Data]
+    KPIs + رسم + تنبيهات
+  -->
+  <template id="tpl-data">
+    <div class="grid kpi-grid">
+      <div class="card kpi-card"><div class="kpi-value">76%</div><div class="kpi-label">Progress</div></div>
+      <div class="card kpi-card"><div class="kpi-value">12h</div><div class="kpi-label">Time Studied</div></div>
+      <div class="card kpi-card"><div class="kpi-value">8/10</div><div class="kpi-label">Avg. Score</div></div>
+      <div class="card kpi-card"><div class="kpi-value">3</div><div class="kpi-label">Courses Active</div></div>
+    </div>
+    <div class="grid">
+      <section class="card">
+        <div class="card-head"><h3>Simple Progress Chart (Demo)</h3></div>
+        <!-- رسم Canvas بسيط -->
+        <canvas id="dataChart" width="400" height="150" style="width:100%; height:auto;"></canvas>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <h3>Risk Alerts</h3>
+          <button class="btn btn-danger" id="clearAlertsBtn">Clear</button>
+        </div>
+        <ul class="simple-list" id="riskAlertsList">
+          <!-- سيتم ملؤها بواسطة JS -->
+        </ul>
+      </section>
+    </div>
+  </template>
+
+  <!-- 
+    [Template 6: Files]
+    رفع ملفات (عرض بيانات فقط)
+  -->
+  <template id="tpl-files">
+    <section class="card">
+      <div class="card-head"><h3>File Uploads</h3></div>
+      <p class="muted">Select files to see their details. No actual upload will occur.</p>
+      <input type="file" id="fileUploader" multiple />
+      <div class="file-list-header">
+        <span>Name</span>
+        <span>Type</span>
+        <span>Size (Bytes)</span>
+      </div>
+      <ul class="file-list" id="fileList">
+        <!-- سيتم ملؤها بواسطة JS -->
+      </ul>
+    </section>
+  </template>
+
+  <!-- 
+    [Template 7: Voice]
+    مسجل صوت
+  -->
+  <template id="tpl-voice">
+    <div class="grid">
+      <section class="card">
+        <div class="card-head"><h3>Voice Recorder</h3></div>
+        <div class="voice-controls">
+          <button class="btn" id="recordBtn">Record</button>
+          <button class="btn" id="stopBtn" disabled>Stop</button>
+        </div>
+        <div id="audioPlaybackContainer">
+          <!-- سيتم إضافة مشغل الصوت هنا -->
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-head"><h3>Demo Transcript</h3></div>
+        <p class="muted">"This is a demonstration of the voice recording feature. The audio file is generated locally in your browser using the MediaRecorder API."</p>
+      </section>
+    </div>
+  </template>
+
+  <!-- 
+    [Template 8: Support]
+    دعم فني
+  -->
+  <template id="tpl-support">
+    <section class="card">
+      <div class="card-head"><h3>Support & Help</h3></div>
+      <p>If you encounter any issues, please refer to the following resources:</p>
+      <ul>
+        <li><a href="#">Knowledge Base</a></li>
+        <li><a href="#">Community Forums</a></li>
+        <li><a href="#">Contact Support</a></li>
+      </ul>
+      <h4>Quick Tips</h4>
+      <p class="muted">
+        - Ensure your browser is up to date for the best experience.<br/>
+        - Use the Settings page to customize your theme and language.<br/>
+        - Your session data (like timers and notes) is saved in your browser's LocalStorage.
+      </p>
+    </section>
+  </template>
+
+  <!-- 
+    [Template 9: Settings]
+    إعدادات (الثيم، اللغة، الصورة)
+  -->
+  <template id="tpl-settings">
+    <div class="grid">
+      <section class="card">
+        <div class="card-head"><h3>Theme</h3></div>
+        <div class="setting-group">
+          <button class="btn" id="themeLightBtn">Light Mode</button>
+          <button class="btn" id="themeDarkBtn">Dark Mode</button>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-head"><h3>Language</h3></div>
+        <div class="setting-group">
+          <button class="btn" id="langEnBtn">English (LTR)</button>
+          <button class="btn" id="langArBtn">العربية (RTL)</button>
+        </div>
+      </section>
+    </div>
+    <section class="card">
+      <div class="card-head"><h3>Profile Photo</h3></div>
+      <p class="muted">Upload a new photo. It will be saved locally and applied instantly.</p>
+      <input type="file" id="profilePhotoInput" accept="image/*" />
+      <div class="avatar-preview-container">
+        <p>Preview:</p>
+        <img data-avatar class="avatar" src="" alt="Profile Preview" />
+      </div>
+    </section>
+  </template>
+
+  <!-- 
+    الملف الوحيد للـ JavaScript
+  -->
+  <script src="app.js"></script>
+</body>
+</html>
